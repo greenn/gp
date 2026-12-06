@@ -1,0 +1,115 @@
+[hidden] { display: none !important; }
+.trip-nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 1.4rem;
+  gap: .75rem 1.5rem;
+  font-size: .88rem;
+}
+.trip-brand { font-weight: 700; }
+.trip-nav nav { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; }
+.trip-date { margin-block: .75rem; font-size: .9rem; }
+.trip-content { padding-block: clamp(2.5rem, 7vw, 6rem); font: 1rem/1.53 "Segoe UI", Arial, sans-serif; }
+.trip-content :where(h2,h3,h4,p,dl) { margin: 0; }
+.trip-content :where(h2,h3,h4) { font-family: inherit; letter-spacing: -.025em; }
+.trip-content h2 { font-size: clamp(1.35rem, 3vw, 2.15rem); font-weight: 600; }
+.trip-content h3 { font-size: 1.04rem; font-weight: 650; }
+.trip-content h4 { margin: .75rem 0 .4rem; }
+.trip-content a { text-decoration: underline; text-underline-offset: .16em; }
+.trip-content section { scroll-margin-top: 1.25rem; }
+.trip-content .day + .day, .resources { margin-top: clamp(2.5rem, 6vw, 5rem); }
+.trip-content .day > header { margin-bottom: 1rem; }
+.day > header p { margin-top: .2rem; }
+.trip-content .row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 21%) minmax(0, 1fr);
+  gap: clamp(.5rem, 2vw, 1.5rem);
+  border-top: 1px solid var(--trip-line, #908b7860);
+  padding: .9rem .65rem;
+}
+.trip-content .row:last-child { border-bottom: 1px solid var(--trip-line, #908b7860); }
+.trip-content .time { font-variant-numeric: tabular-nums; font-weight: 650; }
+.trip-content :where(.arrival, .window-duration, .window-travel, .window-net) { display: block; font-size: .88rem; line-height: 1.4; }
+.trip-content .arrival, .trip-content .window-duration { font-weight: 400; }
+.trip-content .window-net { margin-top: .18rem; }
+.trip-content .free-row { background: var(--trip-tint, #c2bea330); }
+.trip-content details { margin-top: .55rem; }
+.trip-content details p { margin: .4rem 0; }
+.trip-content summary { width: fit-content; cursor: pointer; font-weight: 600; }
+.trip-content .agenda > div { display: grid; grid-template-columns: minmax(5.5rem, 22%) minmax(0, 1fr); gap: .6rem; padding: .35rem 0; }
+.trip-content .agenda dt { font-weight: 600; }
+.trip-content .agenda dd { margin: 0; }
+.trip-content .windows, .trip-content .addresses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .75rem; margin-top: 1rem; }
+.trip-content :where(.window, .address) { border: 1px solid var(--trip-line, #908b7860); padding: .9rem; }
+.trip-content .window h2 { font-size: 1.1rem; margin: .22rem 0; }
+.trip-content .window .eyebrow { font-size: .8rem; }
+.trip-content .window p { margin-top: .4rem; }
+.trip-content .sources { margin-top: 1rem; }
+.trip-content .sources a { display: block; width: fit-content; }
+.echoes .trip-nav { padding-inline: 2.8cqw; }
+.echoes .trip-hero .hero-photo { background: #38454a; }
+.echoes .hero-photo > img { position: absolute; inset: 0; height: 100%; }
+.echoes .trip-hero h1 { font-size: clamp(2.4rem, 6.3cqw, 6.5rem); }
+.echoes .quote { padding: clamp(.75rem, 2vw, 1.6rem); }
+.echoes .mood-name { font-size: clamp(1.15rem, 3.9cqw, 3.8rem); letter-spacing: -.035em; }
+.echoes .trip-content { padding-inline: max(4.5cqw, calc((100% - 1040px) / 2)); }
+.vietnam-route .stage .trip-nav { position: absolute; inset: 3.8% 7.8% auto; }
+.vietnam-route .trip-stage .copy h1 { font-size: clamp(2.3rem, 5.3cqw, 5.6rem); }
+.vietnam-route .trip-stage .copy { top: 28%; }
+.vietnam-route .trip-stage .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vietnam-route .trip-stage .timeline::before { inset-inline: 16.66%; }
+.vietnam-route .trip-map {
+  position: absolute;
+  top: 25.5%;
+  left: 7.8%;
+  width: 15%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(.76rem, 1.18cqw, 1.1rem);
+}
+.vietnam-route .trip-map li {
+  position: relative;
+  padding: .4em 0 .65em .8em;
+  border-left: 1px dashed #ffffffbb;
+}
+.vietnam-route .trip-map li::before {
+  position: absolute;
+  content: "";
+  left: -.3em;
+  top: .85em;
+  width: .56em;
+  aspect-ratio: 1;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: #283944;
+}
+.vietnam-route .trip-map .selected-point::before { background: #dfc277; box-shadow: 0 0 .6em #ffd48a; }
+.vietnam-route .trip-content {
+  --trip-line: #ffffff3b;
+  --trip-tint: #ffffff14;
+  max-width: 1540px;
+  margin: 1rem auto 0;
+  padding-inline: clamp(1rem, 6vw, 7rem);
+  background: #112439;
+}
+.pixelens .trip-nav { margin-bottom: clamp(1rem, 3vw, 2.5rem); }
+.pixelens .trip-schedule h1 { margin-bottom: .65em; }
+.pixelens .trip-jump { max-width: 760px; }
+.pixelens .destination-photo img { object-position: 70% center; }
+@media (max-width: 720px) {
+  .vietnam-route .trip-map { display: none; }
+  .vietnam-route .stage .trip-nav { inset-inline: 6%; }
+  .vietnam-route .trip-stage .copy { top: 34%; width: 88%; }
+  .vietnam-route .trip-stage .stop-name { max-width: 14ch; }
+  .echoes .trip-hero .hero-photo { min-height: 64cqw; }
+  .echoes .trip-nav { padding-inline: 4.5cqw; }
+}
+@media (max-width: 420px) {
+  .trip-content .row { grid-template-columns: 1fr; gap: .35rem; }
+  .trip-content .agenda > div { grid-template-columns: 1fr; gap: .14rem; }
+}
