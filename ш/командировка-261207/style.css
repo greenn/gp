@@ -128,3 +128,6 @@ main > nav { border-top:0 }
   .site-menu a { padding-inline:.36rem }
 }
 div.window-net span, div.window-net strong { display:block }
+.window .window-period { display:flex; flex-wrap:wrap; gap:.2rem .55rem; color:var(--ink); margin:.35rem 0 }
+.window-period span { font-weight:700 }
+.window .window-remainder { display:inline-block; margin-top:.45rem; padding:.2rem .4rem; border-radius:.3rem; background:#edf0fd; color:var(--blue) }
