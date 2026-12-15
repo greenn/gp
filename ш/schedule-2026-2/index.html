@@ -41,6 +41,9 @@ tr:last-child td{border-bottom:none}
 .classpill{display:inline-block;white-space:nowrap;background:var(--soft);color:#21449d;padding:3px 8px;border-radius:20px;font-size:13px}
 .uncertain{background:#fff0d4;color:var(--orange)}
 .text-muted{color:var(--muted)}
+tr.extracurricular td{background:#fff8df}
+tr.cancelled .subject{text-decoration:line-through;color:var(--muted)}
+tr.cancelled .extra-note{color:var(--muted)}
 .subject{font-weight:650}
 .flags{font-size:12px;color:var(--orange);margin-top:3px}.extra-note{color:#286a56;font-size:12px;margin-top:3px;font-weight:600}
 details>summary{cursor:pointer;font-weight:700}
@@ -83,7 +86,7 @@ li{margin:5px 0}
   <ul>
     <li><b>7?</b> — по фотографии не удалось подтвердить, 7А это или 7Б. Отдельные совпавшие позиции 7А/7Б восстановлены по прежним согласованным записям.</li>
     <li><b>Подтверждено для 6 класса:</b> среда, 5-й урок (12:30–13:10) — математика, Рожков С.</li>
-    <li><b>6 класс, внеурочная деятельность:</b> вторник, 7-й — «Спортивные игры» (Вальцева К.Д.); среда, 7-й — «География» (Фетисова Н.Е.), 8-й — «Мы разные, мы вместе» (Рожков С.); четверг, 8-й — «Спортивные игры» (Вальцева К.Д.).</li>
+    <li><b>6 класс, внеурочная деятельность:</b> понедельник, 1-й — «РоВ (Разговоры о важном)»; вторник, 7-й — «Спортивные игры» (Вальцева К.Д.); среда, 7-й — «Занимательная география» (Фетисова Н.Е.), 8-й — «Мы разные, мы вместе» (Рожков С.); четверг, 1-й — «БвБ (Билет в будущее)», 8-й — <s>«Спортивные игры»</s> (отменено).</li>
     <li><strong>7Б (занятия у преподавателя по информатике): только информатика.</strong> Алгебру и геометрию в 7Б он не ведёт. Для 7А: понедельник, среда, пятница — алгебра; вторник, четверг — геометрия. Уроки информатики сохраняются.</li>
     <li>Названия предметов определяются по правилам I четверти, если на фото указаны только классы; исключение — подтверждённые пользователем уточнения.</li>
     <li>Сентябрьские временные замены не переносились автоматически. Учителей, добавленных на новом фото, можно выбрать в фильтре.</li>
@@ -169,8 +172,8 @@ li{margin:5px 0}
   for(const x of (db.extracurricular||[])){
     const c=String(x.class),tid=x.teacherId;
     let lesson=all.find(e=>e.day===x.day&&e.lesson===x.lesson&&e.klass===c&&e.teacherId===tid);
-    if(lesson){lesson.subject=x.subject;lesson.special=x.subject;lesson.extracurricular=true;}
-    else all.push({day:x.day,lesson:x.lesson,teacherId:tid,teacher:x.teacherName||teacherMap.get(tid)?.name||'—',klass:c,raw:c,uncertain:false,special:x.subject,subject:x.subject,extracurricular:true});
+    if(lesson){lesson.subject=x.subject;lesson.special=x.subject;lesson.extracurricular=true;lesson.cancelled=Boolean(x.cancelled);}
+    else all.push({day:x.day,lesson:x.lesson,teacherId:tid,teacher:x.teacherName||teacherMap.get(tid)?.name||'—',klass:c,raw:c,uncertain:false,special:x.subject,subject:x.subject,extracurricular:true,cancelled:Boolean(x.cancelled)});
   }
   // Подтверждённые пользователем уроки имеют приоритет над автоматическим определением предмета.
   for(const x of (db.confirmedLessons||[])){
@@ -196,12 +199,12 @@ li{margin:5px 0}
     const rows=all.filter(filtered).sort((a,b)=>days.indexOf(a.day)-days.indexOf(b.day)||a.lesson-b.lesson||a.teacherId-b.teacherId);
     const dr=allDiff.filter(x=>(!teachers.value||String(x.teacherId)===teachers.value)&&(!weekday.value||x.day===weekday.value));
     const risk=ambiguous.filter(filterRisk);
-    $('kEntries').textContent=rows.length;$('kDiff').textContent=dr.length;$('kRisk').textContent=risk.length;
+    $('kEntries').textContent=rows.filter(e=>!e.cancelled).length;$('kDiff').textContent=dr.length;$('kRisk').textContent=risk.length;
     const selected=weekday.value?[weekday.value]:days;
     const output=$('output');output.innerHTML='';
     for(const d of selected){
       const dayRows=rows.filter(e=>e.day===d),sec=document.createElement('section');sec.className='day';
-      sec.innerHTML='<div class="dayhead"><h2>'+esc(d)+'</h2><div class="day-actions"><span class="text-muted">'+dayRows.length+' зан.</span><button type="button">Копировать</button></div></div><div class="tablewrap"><table><thead><tr><th>Урок</th><th>Время</th><th>Класс</th><th>Предмет</th><th>Учитель</th></tr></thead><tbody></tbody></table></div>';
+      sec.innerHTML='<div class="dayhead"><h2>'+esc(d)+'</h2><div class="day-actions"><span class="text-muted">'+dayRows.filter(e=>!e.cancelled).length+' зан.</span><button type="button">Копировать</button></div></div><div class="tablewrap"><table><thead><tr><th>Урок</th><th>Время</th><th>Класс</th><th>Предмет</th><th>Учитель</th></tr></thead><tbody></tbody></table></div>';
       const tbody=sec.querySelector('tbody');
       const maxLesson=Math.max(d==='Пятница'?7:8, ...dayRows.map(x=>x.lesson),0);
       for(let l=1;l<=maxLesson;l++){
@@ -212,11 +215,13 @@ li{margin:5px 0}
         rr.forEach((e,j)=>{
           const flags=ambiguous.filter(a=>a.day===e.day&&a.lesson===e.lesson&&a.teacherId===e.teacherId);
           const tr=document.createElement('tr');
-          tr.innerHTML='<td class="lesson-num">'+(j===0?l:'')+'</td><td class="time">'+(j===0?times[l]:'')+'</td><td><span class="classpill'+(e.uncertain?' uncertain':'')+'">'+esc(e.klass)+'</span></td><td><div class="subject">'+esc(e.subject)+'</div>'+(flags.length?'<div class="flags" title="'+esc(flags.map(a=>a.note).join('; '))+'">Требует проверки</div>':'')+(e.extracurricular?'<div class="extra-note">Внеурочная деятельность</div>':'')+'</td><td>'+esc(e.teacher)+'</td>';tbody.append(tr);
+          if(e.extracurricular)tr.classList.add('extracurricular');
+          if(e.cancelled)tr.classList.add('cancelled');
+          tr.innerHTML='<td class="lesson-num">'+(j===0?l:'')+'</td><td class="time">'+(j===0?times[l]:'')+'</td><td><span class="classpill'+(e.uncertain?' uncertain':'')+'">'+esc(e.klass)+'</span></td><td><div class="subject">'+esc(e.subject)+'</div>'+(flags.length?'<div class="flags" title="'+esc(flags.map(a=>a.note).join('; '))+'">Требует проверки</div>':'')+(e.extracurricular?'<div class="extra-note">'+(e.cancelled?'Отменено':'Внеурочная деятельность')+'</div>':'')+'</td><td>'+esc(e.teacher)+'</td>';tbody.append(tr);
         });
       }
       const btn=sec.querySelector('button');btn.disabled=!dayRows.length;
-      btn.onclick=()=>copy(d+'\n'+dayRows.map(e=>e.lesson+'. '+e.klass+' — '+e.subject+' — '+e.teacher+(e.extracurricular?' (внеурочная деятельность)':'')).join('\n'),btn);
+      btn.onclick=()=>copy(d+'\n'+dayRows.map(e=>e.lesson+'. '+e.klass+' — '+e.subject+' — '+e.teacher+(e.cancelled?' (отменено)':e.extracurricular?' (внеурочная деятельность)':'')).join('\n'),btn);
       output.append(sec);
     }
     $('diffSummary').textContent='Показать отличия ('+dr.length+')';
