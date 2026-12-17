@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e5e7e6">
-<meta name="description" content="Интерактивный справочник T2F 0.10.11: фото и 3D, REAL 1–10, режимы 11, 12, 22, 32, 55, 77, 22 next, NEW 1–3, clean, примеры, поиск и копирование команд.">
+<meta name="description" content="Интерактивный справочник T2F 0.10.13: фото и 3D, REAL 1–10, режимы 11, 12, 22, 32, 55, 77, 22 next, NEW 1–3, clean, примеры, поиск и копирование команд.">
 <title>T2F — руководство по командам</title>
 <link rel="stylesheet" href="./style.css">
 <script src="./app.js" defer></script>
@@ -18,7 +18,7 @@
 <div class="mobile-scrim" id="scrim"></div>
 <div class="app">
 <aside class="sidebar" id="sidebar" aria-label="Навигация по руководству T2F">
- <div class="brand-row"><a href="#overview" class="brand" aria-label="T2F — начало">t2f<span class="brand-dot">.</span></a><span class="brand-mark" title="T2F 0.10.11">↗</span></div>
+ <div class="brand-row"><a href="#overview" class="brand" aria-label="T2F — начало">t2f<span class="brand-dot">.</span></a><span class="brand-mark" title="T2F 0.10.13">↗</span></div>
  <a class="install" href="https://chatgpt.com/plugins/plugins_6aca023840e881919cb72c5b6c5e7d34" target="_blank" rel="noopener noreferrer">Открыть T2F в ChatGPT <span aria-hidden="true">↗</span></a>
  <div class="side-group"><h3>Навигация</h3><nav aria-label="Разделы справки">
   <a class="nav-item active" href="#overview"><span class="ico">⌂</span>Обзор<span class="num">01</span></a>
@@ -47,10 +47,10 @@
    <a class="folder" href="../plg-gp/" target="_blank" rel="noopener"><span aria-hidden="true">⌘</span> Справочник GP ↗</a>
  </div>
  <div class="side-divider"></div>
- <div class="side-foot"><strong>T2F / Справочник</strong><div>Актуальная схема плагина 0.10.11<br>Обновлено 23 ноября 2026<br>Документация; не запускает генерацию на сайте.</div></div>
+ <div class="side-foot"><strong>T2F / Справочник</strong><div>Актуальная схема плагина 0.10.13<br>Обновлено 17 декабря 2026<br>Документация; не запускает генерацию на сайте.</div></div>
 </aside>
 <div class="main">
- <div class="mobile-top"><button type="button" id="menu-toggle" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">☰</button><strong>t2f<span style="color:#13a67b">.</span></strong><span class="sub">СПРАВКА 0.10.11</span></div>
+ <div class="mobile-top"><button type="button" id="menu-toggle" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">☰</button><strong>t2f<span style="color:#13a67b">.</span></strong><span class="sub">СПРАВКА 0.10.13</span></div>
  <div class="guide-search" role="search" aria-label="Поиск по справке">
   <div class="guide-search-inner"><label for="guide-search-input" class="guide-search-label">Поиск по справке</label>
    <div class="guide-search-control"><span class="guide-search-icon" aria-hidden="true">⌕</span><input id="guide-search-input" type="search" autocomplete="off" placeholder="Например: 11 lineup, NEW 1, REAL UP…" aria-controls="content" aria-describedby="guide-search-status"><button id="guide-search-clear" class="guide-search-clear" type="button" hidden>Сбросить ×</button></div>
@@ -268,7 +268,7 @@
 <p class="section-intro"><strong>11</strong> — самостоятельный режим по универсальному промпту v0.2. По умолчанию это один групповой студийный снимок всех уникальных моделей с референсов. Альтернатива <code>11 seq …</code> — одна широкая картинка из четырёх связанных рекламных кадров одной модели.</p>
 <div class="note"><span>◎</span><div><strong>Главный приоритет — индивидуальный рост и телосложение, а не заполнение кадра.</strong> Все модели стоят в одну линию на общей линии пола; головы, плечи, талии и колени не выравниваются. Сохраняются узнаваемые лица, причёски, одежда и наблюдаемые пропорции. Если рост неизвестен, точные сантиметры не выдумываются.</div></div>
 <div class="note"><span>✓</span><div><strong>Приоритет 11: TRUE SCALE → FAITHFUL FASHION → FIT.</strong> Сначала сохранить индивидуальные различия роста, возраста, комплекции и пропорций: высокая модель выше низкой, хрупкая отличается от более плотной. Затем добиться каталожной подачи светом, осанкой и фактурой одежды <strong>без изменения самой фигуры</strong>. После этого вместить всех в кадр, не выравнивая и не масштабируя отдельных людей ради удобства композиции. В <code>11 lineup</code> у всех общая линия пола; в <code>11 full</code> своя линия пола для каждого горизонтального ряда, но согласованный масштаб между рядами. Из отдельных портретов нельзя достоверно вывести рост в сантиметрах.</div></div>
-<div class="note"><span>◎</span><div><strong>Уточнение правил 11 — ONE SHARED SHOOT / INDIVIDUAL ANATOMY LOCK.</strong> Группа должна выглядеть как один снимок людей на общей физической площадке, а не монтаж фотографий одного размера. У каждого человека сохраняются соотношение головы и тела, шея, ширина плеч и таза, пропорции туловища и конечностей; одна камера, одинаковая глубина, опора стоп и контактные тени. Рост по разрозненным портретам не измеряется; при неизвестном росте допустима приблизительная реконструкция. До и после генерации проверяются индивидуальные пропорции и общая перспектива. Для <code>11 full</code> — согласованный масштаб между отдельными рядами. Это усиление записано в исходниках 0.10.12; публикация активного плагина пока не подтверждена. Синтаксис 0.10.11 не меняется.</div></div>
+<div class="note"><span>◎</span><div><strong>Уточнение правил 11 — ONE SHARED SHOOT / INDIVIDUAL ANATOMY LOCK.</strong> Группа должна выглядеть как один снимок людей на общей физической площадке, а не монтаж фотографий одного размера. У каждого человека сохраняются соотношение головы и тела, шея, ширина плеч и таза, пропорции туловища и конечностей; одна камера, одинаковая глубина, опора стоп и контактные тени. Рост по разрозненным портретам не измеряется; при неизвестном росте допустима приблизительная реконструкция. До и после генерации проверяются индивидуальные пропорции и общая перспектива. Для <code>11 full</code> — согласованный масштаб между отдельными рядами. По портрету можно сравнить ширину лица и плеч, длину шеи и размер головы. По снимку в полный рост можно дополнительно сверить доли туловища, бедра и голени. Для сравнения роста нужны заданные значения, порядок или общий кадр с сопоставимой перспективой. Без этих данных рост условный. При добавлении модели сохраняются отношения высот прежних фигур. Проверка включена в 11 и 11 full.</div></div>
 <p class="text"><strong>11 full:</strong> один белый контактный лист с отдельными полнофигурными моделями в горизонтальных полосах. Фигурки стоят бок о бок, не перекрываются и <strong>не находятся за спинами друг друга</strong>. По умолчанию 13–34 человека — два ряда, от 35 — три. Модели распределяются максимально поровну. Номера по умолчанию размещены <strong>над каждой фигурой</strong> и идут слева направо, сверху вниз.</p>
 <div class="note"><span>◎</span><div><strong>Пример для 51 модели:</strong> три полосы по 17 фигур. Сверху номера <code>01–17</code>, далее <code>18–34</code>, внизу <code>35–51</code>. У каждого ряда своя горизонтальная линия обуви. Все головы, руки, ноги и обувь в кадре. Без ступеней, подиума и эффекта глубины. Поддерживаются <code>11 full rows 2</code>, <code>11 full rows 3</code>, <code>11 full columns 17</code>, <code>11 full numbers below</code> и <code>11 full numbers off</code>.</div></div>
 <h3>Групповые фотографии</h3>
@@ -281,6 +281,7 @@
 <div class="cmd-card"><div class="top"><code>11 full numbers below</code><button class="copy" data-copy="11 full numbers below">Копировать</button></div><p>Поставить номера под обувью вместо положения над макушкой.</p></div>
 <div class="cmd-card"><div class="top"><code>11 full numbers off</code><button class="copy" data-copy="11 full numbers off">Копировать</button></div><p>Убрать номера, сохранив все фигуры и расположение рядами.</p></div>
 <div class="cmd-card"><div class="top"><code>11 fit</code><button class="copy" data-copy="11 fit">Копировать</button></div><p>Повторить требование вместить всю сформированную группу камерой. Не выравнивать рост и фигуры; уже включено по умолчанию.</p></div>
+<div class="cmd-card"><div class="top"><code>11 lineup 01 160 см, 02 176 см, 03 ниже 01</code><button class="copy" data-copy="11 lineup 01 160 см, 02 176 см, 03 ниже 01">Копировать</button></div><p>Пример с известным ростом двух моделей и сравнением для третьей.</p></div>
 <div class="cmd-card"><div class="top"><code>11 lineup height</code><button class="copy" data-copy="11 lineup height">Копировать</button></div><p>Дополнительно подчеркнуть натуральный разный рост, возрастные и телесные пропорции. Уже включено в 11.</p></div>
 <div class="cmd-card"><div class="top"><code>11 numbers off</code><button class="copy" data-copy="11 numbers off">Копировать</button></div><p>Группа без подписей под моделями.</p></div>
 <div class="cmd-card"><div class="top"><code>11 lineup start 07</code><button class="copy" data-copy="11 lineup start 07">Копировать</button></div><p>Начать нумерацию набора с 07. Цифры располагаются под обувью.</p></div>
@@ -304,6 +305,7 @@
 <div><label for="t11-columns">Моделей в ряду (только full)</label><select id="t11-columns"><option value="">Распределить поровну</option><option value="columns 10">10 в ряду</option><option value="columns 17">17 в ряду</option><option value="columns 20">20 в ряду</option></select></div>
 <div><label for="t11-position">Расположение номеров (только full)</label><select id="t11-position"><option value="">Над фигурой (по умолчанию)</option><option value="numbers below">Под обувью</option></select></div>
 </div>
+<label>Рост по номерам, если известен <input id="t11-scale" type="text" placeholder="01 160 см, 02 176 см, 03 ниже 01"></label>
 <div class="f55-checks"><label><input type="checkbox" id="t11-height"> Дополнительно подчеркнуть индивидуальный рост (по умолчанию уже сохраняется)</label><label><input type="checkbox" id="t11-p"> Только промпт (p)</label></div>
 <div class="builder-output"><code id="t11-result">11 lineup</code><button class="copy" id="t11-copy" data-copy="11 lineup">Копировать</button></div>
 </div>
@@ -694,7 +696,7 @@ full body solo, clean white studio, soft light, 3:2" aria-label="Скопиро�
   <details class="details"><summary>Что означает quality=max или Sunburst?</summary><p>Это предпочтения, заложенные в правилах плагина. Они применимы лишь если реальный инструмент предоставляет выбор модели и уровня качества. Текст плагина не переключает скрытые настройки ChatGPT.</p></details>
   <details class="details"><summary>Можно ли сделать 3D-модель для Blender?</summary><p>Режим 12 формирует 3D-выглядящее изображение, не 3D-файл с сеткой, материалами и костями.</p></details>
   <details class="details"><summary>Для чего отдельный конструктор T2FB?</summary><p>Он помогает собрать команды 12, 22 и 32 с выбором параметров и примерами, а также 22 next. Справочник описывает логику работы; конструктор выдаёт готовый текст для чата с T2F.</p></details>
-  <footer class="footer"><span>T2F · Справочник 0.10.11</span><a href="https://chatgpt.com/plugins/plugins_6aca023840e881919cb72c5b6c5e7d34" target="_blank" rel="noopener">Плагин ↗</a><a href="../../plg/t2fb/" target="_blank" rel="noopener">Конструктор ↗</a><a href="../../">Каталог GP ↗</a><span>GitHub Pages</span></footer>
+  <footer class="footer"><span>T2F · Справочник 0.10.13</span><a href="https://chatgpt.com/plugins/plugins_6aca023840e881919cb72c5b6c5e7d34" target="_blank" rel="noopener">Плагин ↗</a><a href="../../plg/t2fb/" target="_blank" rel="noopener">Конструктор ↗</a><a href="../../">Каталог GP ↗</a><span>GitHub Pages</span></footer>
  </section>
  </main>
 </div>

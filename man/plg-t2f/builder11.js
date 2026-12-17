@@ -18,6 +18,8 @@
    if(el("t11-labels").value==="numbers off")parts.push("numbers off");
    else if(full&&el("t11-position").value)parts.push(el("t11-position").value);
   }
+  if(group&&el("t11-scale").value.trim())parts.push(el("t11-scale").value.trim());
+  el("t11-scale").disabled=!group;
   if(el("t11-format").value)parts.push(el("t11-format").value);
   const cmd=parts.join(" ");
   el("t11-result").textContent=cmd;el("t11-copy").dataset.copy=cmd;
@@ -25,6 +27,7 @@
   for(const id of ["t11-rows","t11-columns","t11-position"])el(id).disabled=!full;
   el("t11-position").disabled=!full||el("t11-labels").value==="numbers off";
  }
+ el("t11-scale").addEventListener("input",refresh);
  for(const id of ids)el(id).addEventListener("change",function(){
    if(id==="t11-rows"&&this.value)el("t11-columns").value="";
    if(id==="t11-columns"&&this.value)el("t11-rows").value="";
